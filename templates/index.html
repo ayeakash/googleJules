@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube to Google Sheets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>YouTube to Google Sheets</h1>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert">
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+        <form action="/search" method="post">
+            <label for="keyword">Keyword:</label>
+            <input type="text" id="keyword" name="keyword" required>
+            <label for="api_key">YouTube API Key:</label>
+            <input type="text" id="api_key" name="api_key" required>
+            <label for="sheet_id">Google Sheets ID:</label>
+            <input type="text" id="sheet_id" name="sheet_id" required>
+            <button type="submit">Search and Populate Sheet</button>
+        </form>
+    </div>
+</body>
+</html>
